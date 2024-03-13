@@ -21,17 +21,15 @@ cd ../
 mv err.txt ../
 #8
 cd ../
-chmod -rw-r-xr-x err.txt
+chmod a=rw-r-xr-x err.txt
 #9
 num=$#
+n=2
 if [ $num -eq 0 ]; then
 	n=2
 elif [ $num -eq 1 ]; then
-       n=1+$1	
-elif [ $num -eq 2]; then
-	n=$1+$2
+	n=$((1+$1))
+elif [ $num -eq 2 ]; then
+	n=$(($1+$2))
 fi
-sudo sed -n "${n}p" err.txt >2&
-
-
-
+sudo sed -n "${n}p" err.txt >&2
