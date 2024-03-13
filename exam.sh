@@ -22,7 +22,7 @@ cd ../
 mv err.txt ../
 #8
 cd ../
-chmod a=rw-r-xr-x err.txt
+chmod +rw-r-xr-x err.txt
 #9
 num=$#
 n=2
