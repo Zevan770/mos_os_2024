@@ -26,11 +26,14 @@ chmod a=rw-r-xr-x err.txt
 #9
 num=$#
 n=2
-if [ $num -eq 0 ]; then
+if (( $num == 0))
+then
 	n=2
-elif [ $num -eq 1 ]; then
+elif (( "$num" == 1 ))
+then
 	n=$((1+$1))
-elif [ $num -eq 2 ]; then
+elif (( "$num" -eq 2 ))
+then
 	n=$(($1+$2))
 fi
 sudo sed -n "${n}p" err.txt >&2
