@@ -1,5 +1,5 @@
 #1
-mkdir -p test
+mkdir test
 
 #2
 cp -r code test/
