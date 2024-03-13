@@ -26,13 +26,13 @@ chmod a=rw-r-xr-x err.txt
 #9
 num=$#
 n=2
-if (( $num == 0))
+if (( $num == 0 ))
 then
 	n=2
-elif (( "$num" == 1 ))
+elif (( $num == 1 ))
 then
 	n=$((1+$1))
-elif (( "$num" -eq 2 ))
+elif (( $num == 2 ))
 then
 	n=$(($1+$2))
 fi
