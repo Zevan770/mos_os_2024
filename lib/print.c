@@ -4,6 +4,7 @@
 static void print_char(fmt_callback_t, void *, char, int, int);
 static void print_str(fmt_callback_t, void *, const char *, int, int);
 static void print_num(fmt_callback_t, void *, unsigned long, int, int, int, int, char, int);
+int char_to_hex(char);
 
 void vprintfmt(fmt_callback_t out, void *data, const char *fmt, va_list ap) {
 	char c;
@@ -279,4 +280,75 @@ void print_num(fmt_callback_t out, void *data, unsigned long u, int base, int ne
 	}
 
 	out(data, buf, length);
+}
+
+int char_to_hex(char c){
+  return ('0' <= c && c <= '9')? (int) (c - '0') : 
+    ('a' <= c && c <= 'f')? (int) (c - 'a' + 10) :
+    0;
+}
+int vscanfmt(scan_callback_t in, void *data, const char *fmt, va_list ap) {
+	int *ip;
+	char *cp;
+	char ch;
+	int base, num, neg, ret = 0;
+
+	while (*fmt) {
+		if (*fmt == '%') {
+			ret++;
+			fmt++; // 跳过 '%'
+			do {
+				in(data, &ch, 1);
+			} while (ch == ' ' || ch == '\t' || ch == '\n'); // 跳过空白符
+			// 注意，此时 ch 为第一个有效输入字符
+			switch (*fmt) {
+			case 'd': // 十进制
+				// Lab 1-Extra: Your code here. (2/5)
+        num = 0;
+        ip = va_arg(ap, int *);
+        in(data, &ch, 1);
+        neg = ch=='-' ? 1 : 0;
+        num = ch=='-' ? 0 : (int) (ch - '0');
+				in(data, &ch, 1);
+        while ('0' <= ch && ch <= '9'){
+          num = (int) (ch - '0') + num * 10;
+          in(data, &ch, 1);
+        }
+        *ip = neg? -num : num;
+
+				break;
+			case 'x': // 十六进制
+				// Lab 1-Extra: Your code here. (3/5)
+        num = 0;
+        ip = va_arg(ap, int *);
+        in(data, &ch, 1);
+        neg = ch=='-' ? 1 : 0;
+        num = char_to_hex(ch);
+				in(data, &ch, 1);
+        while (('0' <= ch && ch <= '9') || ('a' <= ch && ch <= 'f')){
+          num = char_to_hex(ch) + num * 16;
+          in(data, &ch, 1);
+        }
+        *ip = neg? -num : num;
+
+				break;
+			case 'c':
+				// Lab 1-Extra: Your code here. (4/5)
+        cp = va_arg(ap, char *);
+        in(data, &ch, 1);
+        *cp = ch;
+				break;
+			case 's':
+				// Lab 1-Extra: Your code here. (5/5)
+        cp = va_arg(ap, char *);
+        while(in(data, &ch, 1), ch != ' ' && ch != '\t' && ch != '\n') {
+          *(cp++) = ch;
+        }
+        *cp = '\0';
+				break;
+			}
+			fmt++;
+		}
+	}
+	return ret;
 }
