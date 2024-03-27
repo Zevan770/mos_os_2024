@@ -4,11 +4,13 @@
 static void print_char(fmt_callback_t, void *, char, int, int);
 static void print_str(fmt_callback_t, void *, const char *, int, int);
 static void print_num(fmt_callback_t, void *, unsigned long, int, int, int, int, char, int);
+static void print_p(fmt_callback_t, void *, long, long, long, int, int, char);
 
 void vprintfmt(fmt_callback_t out, void *data, const char *fmt, va_list ap) {
 	char c;
 	const char *s;
 	long num;
+  long x, y, z;
 
 	int width;
 	int long_flag; // output is long (rather than int)
@@ -149,6 +151,19 @@ void vprintfmt(fmt_callback_t out, void *data, const char *fmt, va_list ap) {
 			print_str(out, data, s, width, ladjust);
 			break;
 
+    case 'P':
+			if (long_flag) {
+				x = va_arg(ap, long int);
+        y = va_arg(ap, long int);
+			} else {
+				x = va_arg(ap, int);
+        y = va_arg(ap, int);
+			}
+      z = (x + y) * (x - y);
+      z = z < 0 ? -z : z;
+      print_p(out, data, x, y, z, width, ladjust, padc);
+      break;
+
 		case '\0':
 			fmt--;
 			break;
@@ -206,7 +221,8 @@ void print_str(fmt_callback_t out, void *data, const char *s, int length, int la
 	}
 }
 
-void print_num(fmt_callback_t out, void *data, unsigned long u, int base, int neg_flag, int length,
+void print_num(fmt_callback_t out, void *data, 
+    unsigned long u, int base, int neg_flag, int length,
 	       int ladjust, char padc, int upcase) {
 	/* algorithm :
 	 *  1. prints the number from left to right in reverse form.
@@ -280,3 +296,18 @@ void print_num(fmt_callback_t out, void *data, unsigned long u, int base, int ne
 
 	out(data, buf, length);
 }
+
+void print_p(fmt_callback_t out, void *data,
+        long x, long y, long z, int length,
+         int ladjust, char padc) {
+  out(data, "(", 1);
+  print_num(out, data, x>0?x:-x, 10, x>=0?0:1, length, ladjust, padc, 0);
+  out(data, ",", 1);
+  print_num(out, data, y>0?y:-y, 10, y>=0?0:1, length, ladjust, padc, 0);
+  out(data, ",", 1);
+  print_num(out, data, z>0?z:-z, 10, z>=0?0:1, length, ladjust, padc, 0);
+  out(data, ")", 1);
+}
+
+
+
