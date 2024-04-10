@@ -206,12 +206,12 @@ static int pgdir_walk(Pde *pgdir, u_long va, int create, Pte **ppte) {
                 return ret;
             }
             pp->pp_ref++;
+            *pgdir_entryp = PADDR((Pte *)page2kva(pp)) | PTE_V | PTE_C_CACHEABLE;
         } else {
             *ppte = NULL;
             return 0;
         }
         // ppte = page2kva(pp);
-        *pgdir_entryp = PADDR((Pte *)page2kva(pp)) | PTE_V | PTE_C_CACHEABLE;
     } 
 
     /* Step 3: Assign the kernel virtual address of the page table entry to '*ppte'. */
