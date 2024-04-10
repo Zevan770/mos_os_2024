@@ -549,7 +549,7 @@ u_int page_filter(Pde *pgdir,
     // pde = PDX(va)+pgdir;
     // pte = pde + PTX(va);
         pp = page_lookup(pgdir, va, &pte);
-    if(pp != NULL) {
+    if(pp != NULL && pte != NULL && (*pte & PTE_V) != 0) {
       if(pp->pp_ref >= num){
         count++;
       }

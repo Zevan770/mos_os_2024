@@ -20,7 +20,7 @@ void page_strong_check(void) {
 	assert(pp3 && pp3 != pp2 && pp3 != pp1 && pp3 != pp0);
 	assert(pp4 && pp4 != pp3 && pp4 != pp2 && pp4 != pp1 && pp4 != pp0);
     //TEST
-    printk("pp ok");
+    // printk("pp ok");
 
     // temporarily steal the rest of the free pages
 	fl = page_free_list;
