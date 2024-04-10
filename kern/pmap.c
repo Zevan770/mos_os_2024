@@ -537,3 +537,25 @@ void page_check(void) {
 
 	printk("page_check() succeeded!\n");
 }
+
+u_int page_filter(Pde *pgdir,
+    u_int va_lower_limit, u_int va_upper_limit, u_int num){
+  u_int count = 0;
+  u_long va = va_lower_limit;
+  Pde *pde; 
+  Pte *pte;
+  struct Page *pp;
+  while (va < va_upper_limit) {
+    // pde = PDX(va)+pgdir;
+    // pte = pde + PTX(va);
+        pp = page_lookup(pgdir, va, &pte);
+    if(pp != NULL) {
+      if(pp->pp_ref >= num){
+        count++;
+      }
+    }
+    va += PAGE_SIZE;
+  }
+
+    return count;
+}
