@@ -206,7 +206,7 @@ static int pgdir_walk(Pde *pgdir, u_long va, int create, Pte **ppte) {
                 return ret;
             }
             pp->pp_ref++;
-            *pgdir_entryp = PADDR((Pte *)page2kva(pp)) | PTE_V | PTE_C_CACHEABLE;
+            *pgdir_entryp = page2pa(pp) | PTE_V | PTE_C_CACHEABLE;
         } else {
             *ppte = NULL;
             return 0;
