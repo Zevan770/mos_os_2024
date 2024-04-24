@@ -254,6 +254,7 @@ int env_alloc(struct Env **new, u_int parent_id) {
 	e->env_user_tlb_mod_entry = 0; // for lab4
 	e->env_runs = 0;	       // for lab6
   e->env_scheds = 0;
+  e->env_clocks = 0;
 	/* Exercise 3.4: Your code here. (3/4) */
     e->env_id = mkenvid(e);
     e->env_parent_id = parent_id;
@@ -585,5 +586,7 @@ void env_stat(struct Env *e, u_int *pri, u_int *scheds, u_int *runs, u_int *cloc
   *pri = e->env_pri;
   *runs = e->env_runs;
   *scheds = e->env_scheds;
+  // *clocks = *(int *)(TF_CP0_COUNT+);
 
+  *clocks = ((struct Trapframe *)KSTACKTOP - 1)->cp0_count;
 }
