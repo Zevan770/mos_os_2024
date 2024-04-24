@@ -253,6 +253,7 @@ int env_alloc(struct Env **new, u_int parent_id) {
 	 */
 	e->env_user_tlb_mod_entry = 0; // for lab4
 	e->env_runs = 0;	       // for lab6
+  e->env_scheds = 0;
 	/* Exercise 3.4: Your code here. (3/4) */
     e->env_id = mkenvid(e);
     e->env_parent_id = parent_id;
@@ -489,6 +490,7 @@ void env_run(struct Env *e) {
 	 *    returning to the kernel caller, making 'env_run' a 'noreturn' function as well.
 	 */
 	/* Exercise 3.8: Your code here. (2/2) */
+    // env_pop_tf(&(curenv->env_tf), curenv->env_asid, curenv->env_clocks);
     env_pop_tf(&(curenv->env_tf), curenv->env_asid);
 }
 
@@ -576,4 +578,12 @@ void envid2env_check() {
 	re = envid2env(pe2->env_id, &pe, 1);
 	assert(re == -E_BAD_ENV);
 	printk("envid2env() work well!\n");
+}
+
+
+void env_stat(struct Env *e, u_int *pri, u_int *scheds, u_int *runs, u_int *clocks){
+  *pri = e->env_pri;
+  *runs = e->env_runs;
+  *scheds = e->env_scheds;
+
 }
