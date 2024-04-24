@@ -104,35 +104,19 @@ void page_init(void) {
     freemem = ROUND(freemem, PAGE_SIZE);
     // printk("freemem: %x ALIGN OK\n", freemem); // TEST
 
-    // /* Step 3: Mark all memory below `freemem` as used (set `pp_ref` to 1) */
-	// /* Exercise 2.3: Your code here. (3/4) */
-    // for (int i = 0; i < freemem / PAGE_SIZE; i++) {
-    //     pages[i].pp_ref = 1;
-    // }
-
-    // /* Step 4: Mark the other memory as free. */
-	// /* Exercise 2.3: Your code here. (4/4) */
-    // // printk("memsize: %x npage: %x freemem: %x freemem/PAGE_SIZE: %x\n", memsize,
-    // //        npage, freemem, freemem / PAGE_SIZE);
-    // //TODO
-    // for (int i = freemem / PAGE_SIZE; i < npage - 1; i++) {
-    //     pages[i].pp_ref = 0;
-    //     LIST_INSERT_HEAD(&page_free_list, &pages[i], pp_link);
-    // }
     /* Step 3: Mark all memory below `freemem` as used (set `pp_ref` to 1) */
 	/* Exercise 2.3: Your code here. (3/4) */
-        int size = PPN(PADDR(freemem));
+    int size = PPN(PADDR(freemem));
 	int i;
-	for(i = 0;i < size;i++){
-                 pages[i].pp_ref = 1;
-	}
-	/* Step 4: Mark the other memory as free. */
+    for (i = 0; i < size; i++) {
+        pages[i].pp_ref = 1;
+    }
+    /* Step 4: Mark the other memory as free. */
 	/* Exercise 2.3: Your code here. (4/4) */
-	for(;i<npage;i++){
-		pages[i].pp_ref = 0;
-		LIST_INSERT_HEAD(&page_free_list,pages+i,pp_link);
-	}
-
+    for (; i < npage; i++) {
+        pages[i].pp_ref = 0;
+        LIST_INSERT_HEAD(&page_free_list, pages + i, pp_link);
+    }
 }
 
 /* Overview:
