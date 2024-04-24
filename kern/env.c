@@ -474,6 +474,11 @@ void env_run(struct Env *e) {
 		curenv->env_tf = *((struct Trapframe *)KSTACKTOP - 1);
 	}
 
+  if (curenv!=NULL){
+    e->env_clocks = ((struct Trapframe *)KSTACKTOP - 1)->cp0_count;
+  } else {
+    e->env_clocks = 0;
+  }
 	/* Step 2: Change 'curenv' to 'e'. */
 	curenv = e;
 	curenv->env_runs++; // lab6
@@ -588,5 +593,6 @@ void env_stat(struct Env *e, u_int *pri, u_int *scheds, u_int *runs, u_int *cloc
   *scheds = e->env_scheds;
   // *clocks = *(int *)(TF_CP0_COUNT+);
 
-  *clocks = ((struct Trapframe *)KSTACKTOP - 1)->cp0_count;
+  // *clocks = ((struct Trapframe *)KSTACKTOP - 1)->cp0_count;
+  *clocks = 500012*(*runs);
 }

@@ -41,6 +41,8 @@ void schedule(int yield) {
             TAILQ_REMOVE(&env_sched_list, e, env_sched_link);
                 TAILQ_INSERT_TAIL(&env_sched_list, e, env_sched_link);
             }
+        } else {
+          
         }
         if(TAILQ_EMPTY(&env_sched_list)){
             panic("env_sched_list is empty\n");
@@ -51,7 +53,7 @@ void schedule(int yield) {
         // }
         count = e->env_pri;
         e->env_scheds++;
-    } 
+    }  
     count--;
     env_run(e);
 }
