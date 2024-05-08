@@ -81,7 +81,7 @@ static void duppage(u_int envid, u_int vpn) {
 
 	/* Step 1: Get the permission of the page. */
 	/* Hint: Use 'vpt' to find the page table entry. */
-	/* Exercise 4.10: Your code here. (1/2) */
+	/* Exercise okk 4.10: Your code here. (1/2) */
 	addr = vpn << PGSHIFT;
 	perm = vpt[vpn] & 0xfff;
 
@@ -89,7 +89,7 @@ static void duppage(u_int envid, u_int vpn) {
 	 * then map it as copy-on-write, both in the parent (0) and the child (envid). */
 	/* Hint: The page should be first mapped to the child before remapped in the parent. (Why?)
 	 */
-	/* Exercise 4.10: Your code here. (2/2) */
+	/* Exercise ok? 4.10: Your code here. (2/2) */
 	int flag = (perm & PTE_D) && !(perm & PTE_LIBRARY) && !(perm & PTE_COW);
 	if (flag) {
 		perm &= ~PTE_D;
