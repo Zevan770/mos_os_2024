@@ -90,7 +90,7 @@ static void duppage(u_int envid, u_int vpn) {
 	/* Hint: The page should be first mapped to the child before remapped in the parent. (Why?)
 	 */
 	/* Exercise ok? 4.10: Your code here. (2/2) */
-	int flag = (perm & PTE_D) && !(perm & PTE_LIBRARY);
+	int flag = (perm & PTE_D) && !(perm & PTE_LIBRARY) && !(perm & PTE_COW);
 	if (flag) {
 		perm &= ~PTE_D;
 		perm |= PTE_COW;
