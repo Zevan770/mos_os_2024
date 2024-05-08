@@ -141,18 +141,18 @@ int sys_mem_alloc(u_int envid, u_int va, u_int perm) {
 	struct Page *pp;
 
 	/* Step 1: Check if 'va' is a legal user virtual address using 'is_illegal_va'. */
-	/* Exercise 4.4: Your code here. (1/3) */
+	/* Exercise okk 4.4: Your code here. (1/3) */
 	if(is_illegal_va(va)){
 		return -E_INVAL;
 	}
 
 	/* Step 2: Convert the envid to its corresponding 'struct Env *' using 'envid2env'. */
 	/* Hint: **Always** validate the permission in syscalls! */
-	/* Exercise 4.4: Your code here. (2/3) */
+	/* Exercise okk 4.4: Your code here. (2/3) */
     try(envid2env(envid, &env, 1));
 
 	/* Step 3: Allocate a physical page using 'page_alloc'. */
-	/* Exercise 4.4: Your code here. (3/3) */
+	/* Exercise okk 4.4: Your code here. (3/3) */
 	try(page_alloc(&pp));
 
 	/* Step 4: Map the allocated page at 'va' with permission 'perm' using 'page_insert'. */
@@ -180,22 +180,22 @@ int sys_mem_map(u_int srcid, u_int srcva, u_int dstid, u_int dstva, u_int perm) 
 
 	/* Step 1: Check if 'srcva' and 'dstva' are legal user virtual addresses using
 	 * 'is_illegal_va'. */
-	/* Exercise 4.5: Your code here. (1/4) */
+	/* Exercise okk 4.5: Your code here. (1/4) */
 	if (is_illegal_va(srcva) || is_illegal_va(dstva)) {
 		return -E_INVAL;
 	}
 
 	/* Step 2: Convert the 'srcid' to its corresponding 'struct Env *' using 'envid2env'. */
-	/* Exercise 4.5: Your code here. (2/4) */
+	/* Exercise okk 4.5: Your code here. (2/4) */
     try(envid2env(srcid, &srcenv, 1));
 
     /* Step 3: Convert the 'dstid' to its corresponding 'struct Env *' using 'envid2env'. */
-	/* Exercise 4.5: Your code here. (3/4) */
+	/* Exercise okk 4.5: Your code here. (3/4) */
 	try(envid2env(dstid, &dstenv, 1));
 
 	/* Step 4: Find the physical page mapped at 'srcva' in the address space of 'srcid'. */
 	/* Return -E_INVAL if 'srcva' is not mapped. */
-	/* Exercise 4.5: Your code here. (4/4) */
+	/* Exercise okk 4.5: Your code here. (4/4) */
 	pp = page_lookup(srcenv->env_pgdir, srcva, NULL);
 	if (pp == NULL) {
 		return -E_INVAL;
@@ -219,13 +219,13 @@ int sys_mem_unmap(u_int envid, u_int va) {
 	struct Env *e;
 
 	/* Step 1: Check if 'va' is a legal user virtual address using 'is_illegal_va'. */
-	/* Exercise 4.6: Your code here. (1/2) */
+	/* Exercise okk 4.6: Your code here. (1/2) */
 	if (is_illegal_va(va)) {
 		return -E_INVAL;
 	}
 
 	/* Step 2: Convert the envid to its corresponding 'struct Env *' using 'envid2env'. */
-	/* Exercise 4.6: Your code here. (2/2) */
+	/* Exercise okk 4.6: Your code here. (2/2) */
 	try(envid2env(envid, &e, 1));
 
 	/* Step 3: Unmap the physical page at 'va' in the address space of 'envid'. */
@@ -251,19 +251,19 @@ int sys_exofork(void) {
 	struct Env *e;
 
 	/* Step 1: Allocate a new env using 'env_alloc'. */
-	/* Exercise 4.9: Your code here. (1/4) */
+	/* Exercise okk 4.9: Your code here. (1/4) */
 	try(env_alloc(&e, curenv->env_id));
 
 	/* Step 2: Copy the current Trapframe below 'KSTACKTOP' to the new env's 'env_tf'. */
-	/* Exercise 4.9: Your code here. (2/4) */
+	/* Exercise okk 4.9: Your code here. (2/4) */
 	e->env_tf = *((struct Trapframe *)KSTACKTOP - 1);
 
 	/* Step 3: Set the new env's 'env_tf.regs[2]' to 0 to indicate the return value in child. */
-	/* Exercise 4.9: Your code here. (3/4) */
+	/* Exercise okk 4.9: Your code here. (3/4) */
 	e->env_tf.regs[2] = 0;
 
 	/* Step 4: Set up the new env's 'env_status' and 'env_pri'.  */
-	/* Exercise 4.9: Your code here. (4/4) */
+	/* Exercise okk 4.9: Your code here. (4/4) */
 	e->env_status = ENV_NOT_RUNNABLE;
 	e->env_pri = curenv->env_pri;
 
@@ -286,19 +286,21 @@ int sys_set_env_status(u_int envid, u_int status) {
 	struct Env *env;
 
 	/* Step 1: Check if 'status' is valid. */
-	/* Exercise 4.14: Your code here. (1/3) */
+	/* Exercise okk 4.14: Your code here. (1/3) */
 	if (status != ENV_RUNNABLE && status != ENV_NOT_RUNNABLE) {
 		return -E_INVAL;
 	}
 
 	/* Step 2: Convert the envid to its corresponding 'struct Env *' using 'envid2env'. */
-	/* Exercise 4.14: Your code here. (2/3) */
+	/* Exercise okk 4.14: Your code here. (2/3) */
 	try(envid2env(envid, &env, 1));
 
 	/* Step 3: Update 'env_sched_list' if the 'env_status' of 'env' is being changed. */
-	/* Exercise 4.14: Your code here. (3/3) */
-	if (env->env_status == ENV_RUNNABLE) {
+	/* Exercise okk 4.14: Your code here. (3/3) */
+	if (env->env_status != ENV_NOT_RUNNABLE && status == ENV_NOT_RUNNABLE) {
 		TAILQ_REMOVE(&env_sched_list, env, env_sched_link);
+	} else if (env->env_status == ENV_NOT_RUNNABLE && status != ENV_NOT_RUNNABLE) {
+		TAILQ_INSERT_TAIL(&env_sched_list, env, env_sched_link);
 	}
 
 	/* Step 4: Set the 'env_status' of 'env'. */

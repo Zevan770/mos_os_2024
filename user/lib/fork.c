@@ -20,32 +20,32 @@ static void __attribute__((noreturn)) cow_entry(struct Trapframe *tf) {
 	/* Step 1: Find the 'perm' in which the faulting address 'va' is mapped. */
 	/* Hint: Use 'vpt' and 'VPN' to find the page table entry. If the 'perm' doesn't have
 	 * 'PTE_COW', launch a 'user_panic'. */
-	/* Exercise 4.13: Your code here. (1/6) */
+	/* Exercise okk 4.13: Your code here. (1/6) */
 	perm = vpt[VPN(va)] & 0xfff;
 	if (!(perm & PTE_COW)) {
 		user_panic("cow_entry: page is not copy-on-write");
 	}
 
 	/* Step 2: Remove 'PTE_COW' from the 'perm', and add 'PTE_D' to it. */
-	/* Exercise 4.13: Your code here. (2/6) */
+	/* Exercise okk 4.13: Your code here. (2/6) */
 	perm &= ~PTE_COW;
 	perm |= PTE_D;
 
 	/* Step 3: Allocate a new page at 'UCOW'. */
-	/* Exercise 4.13: Your code here. (3/6) */
+	/* Exercise okk 4.13: Your code here. (3/6) */
 	syscall_mem_alloc(0, (void *)UCOW, perm);
 
 	/* Step 4: Copy the content of the faulting page at 'va' to 'UCOW'. */
 	/* Hint: 'va' may not be aligned to a page! */
-	/* Exercise 4.13: Your code here. (4/6) */
+	/* Exercise okk 4.13: Your code here. (4/6) */
 	memcpy((void *) UCOW, (void *)ROUNDDOWN(va, PAGE_SIZE), PAGE_SIZE);
 
 	// Step 5: Map the page at 'UCOW' to 'va' with the new 'perm'.
-	/* Exercise 4.13: Your code here. (5/6) */
+	/* Exercise okk 4.13: Your code here. (5/6) */
 	syscall_mem_map(0, (void *)UCOW, 0, va, perm);
 
 	// Step 6: Unmap the page at 'UCOW'.
-	/* Exercise 4.13: Your code here. (6/6) */
+	/* Exercise okk 4.13: Your code here. (6/6) */
 	syscall_mem_unmap(0, (void *)UCOW);
 
 	// Step 7: Return to the faulting routine.
@@ -132,9 +132,9 @@ int fork(void) {
 
 	/* Step 3: Map all mapped pages below 'USTACKTOP' into the child's address space. */
 	// Hint: You should use 'duppage'.
-	/* Exercise 4.15: Your code here. (1/2) */
+	/* Exercise ok? 4.15: Your code here. (1/2) */
 	for (i = 0; i < VPN(USTACKTOP); i++) {
-		if ((vpt[i] & PTE_V) && vpd[PDX(i)] & PTE_V){
+		if ((vpd[i >> 10] & PTE_V) && (vpt[i] & PTE_V)) {
 			duppage(child, i);
 		}
 	}
@@ -145,9 +145,9 @@ int fork(void) {
 	 *   You may use 'syscall_set_tlb_mod_entry' and 'syscall_set_env_status'
 	 *   Child's TLB Mod user exception entry should handle COW, so set it to 'cow_entry'
 	 */
-	/* Exercise 4.15: Your code here. (2/2) */
-	syscall_set_tlb_mod_entry(child, cow_entry);
-	syscall_set_env_status(child, ENV_RUNNABLE);
+	/* Exercise okk 4.15: Your code here. (2/2) */
+	try(syscall_set_tlb_mod_entry(child, cow_entry));
+	try(syscall_set_env_status(child, ENV_RUNNABLE));
 
 	return child;
 }
