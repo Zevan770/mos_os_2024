@@ -59,7 +59,7 @@ void _do_tlb_refill(u_long *pentrylo, u_int va, u_int asid) {
 	/* Exercise 2.9: Your code here. */
     // while
     // Find the page table entry for the virtual address
-    while (!page_lookup(cur_pgdir, va, &ppte)) {
+    while (page_lookup(cur_pgdir, va, &ppte) == NULL) {
         // Allocate a new page using 'passive_alloc' if 'page_lookup' returns
         // NULL
         passive_alloc(va, cur_pgdir, asid);
@@ -97,7 +97,7 @@ void do_tlb_mod(struct Trapframe *tf) {
 		tf->regs[29] -= sizeof(tf->regs[4]);
 		// Hint: Set 'cp0_epc' in the context 'tf' to 'curenv->env_user_tlb_mod_entry'.
 		/* Exercise okk 4.11: Your code here. */
-		tf->cp0_epc = (u_long)curenv->env_user_tlb_mod_entry;
+		tf->cp0_epc = curenv->env_user_tlb_mod_entry;
 
 	} else {
 		panic("TLB Mod but no user handler registered");

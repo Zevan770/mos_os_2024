@@ -58,7 +58,7 @@ u_int sys_getenvid(void) {
 // void sys_yield(void);
 void __attribute__((noreturn)) sys_yield(void) {
 	// Hint: Just use 'schedule' with 'yield' set.
-	/* Exercise 4.7: Your code here. */
+	/* Exercise okk 4.7: Your code here. */
 	schedule(1);
 
 }
@@ -296,8 +296,8 @@ int sys_set_env_status(u_int envid, u_int status) {
 	try(envid2env(envid, &env, 1));
 
 	/* Step 3: Update 'env_sched_list' if the 'env_status' of 'env' is being changed. */
-	/* Exercise okk 4.14: Your code here. (3/3) */
-	if (env->env_status != ENV_NOT_RUNNABLE && status == ENV_NOT_RUNNABLE) {
+	/* Exercise ok? 4.14: Your code here. (3/3) */
+	if (env->env_status == ENV_RUNNABLE && status == ENV_NOT_RUNNABLE) {
 		TAILQ_REMOVE(&env_sched_list, env, env_sched_link);
 	} else if (env->env_status != ENV_RUNNABLE && status == ENV_RUNNABLE) {
 		TAILQ_INSERT_TAIL(&env_sched_list, env, env_sched_link);
@@ -434,7 +434,7 @@ int sys_ipc_try_send(u_int envid, u_int value, u_int srcva, u_int perm) {
 	/* Return -E_INVAL if 'srcva' is not zero and not mapped in 'curenv'. */
 	if (srcva != 0) {
 		/* Exercise okk 4.8: Your code here. (8/8) */
-		if (page_lookup(curenv->env_pgdir, srcva, &p) == NULL) {
+		if (page_lookup(curenv->env_pgdir, srcva, NULL) == NULL) {
 			return -E_INVAL;
 		}
 		try(page_insert(e->env_pgdir, e->env_asid, p, e->env_ipc_dstva, perm));
