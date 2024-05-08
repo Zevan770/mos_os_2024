@@ -527,6 +527,9 @@ void *syscall_table[MAX_SYSNO] = {
     [SYS_cgetc] = sys_cgetc,
     [SYS_write_dev] = sys_write_dev,
     [SYS_read_dev] = sys_read_dev,
+    [SYS_msg_send] = sys_msg_send,
+    [SYS_msg_recv] = sys_msg_recv,
+    [SYS_msg_status] = sys_msg_status,
 };
 
 /* Overview:
@@ -572,4 +575,66 @@ void do_syscall(struct Trapframe *tf) {
 	/* Exercise okk 4.2: Your code here. (4/4) */
 	tf->regs[2] = func(arg1, arg2, arg3, arg4, arg5);
 
+}
+
+int sys_msg_send(u_int envid, u_int value, u_int srcva, u_int perm) {
+	struct Env *e;
+	struct Page *p;
+	struct Msg *m;
+
+	if (srcva != 0 && is_illegal_va(srcva)) {
+		return -E_INVAL;
+	}
+	try(envid2env(envid, &e, 0));
+	if (TAILQ_EMPTY(&msg_free_list)) {
+		return -E_NO_MSG;
+	}
+
+	/* Your Code Here (1/3) */
+    m = TAILQ_FIRST(&msg_free_list);
+    m->msg_tier++;
+    m—>msg_status = MSG_SENT;
+
+    m->mgs_value = value;
+    m->msg_from = curenv->env_id;
+    m->msg_perm = perm | PTE_V;
+	p = page_lookup(curenv->env_pgdir, srcva, NULL);
+    m->msg_page = p;
+    p->pp_ref++;
+    return 0;
+
+
+}
+
+int sys_msg_recv(u_int dstva) {
+	struct Msg *m;
+	struct Page *p;
+
+	if (dstva != 0 && is_illegal_va(dstva)) {
+		return -E_INVAL;
+	}
+	if (TAILQ_EMPTY(&curenv->env_msg_list)) {
+		return -E_NO_MSG;
+	}
+
+	/* Your Code Here (2/3) */
+    m = TAILQ_FIRST(&curenv->env_msg_list);
+    if(m->msg_page!=NULL){
+        m->msg_page->pp_ref--;
+    }
+    m->msg_status = MSG_RECV;
+    return 0;
+}
+
+int sys_msg_status(u_int msgid) {
+	struct Msg *m;
+
+    m = msgs[MSGX(msgid)];
+    if(msg2id(m)==msgid){
+        return m->msg_status;
+    } else if(msg2id(m)>msgid){
+        return MSG_RECV;
+    } 
+	/* Your Code Here (3/3) */
+    return -E_INVAL;
 }
