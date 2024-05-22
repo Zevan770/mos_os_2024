@@ -17,8 +17,34 @@ void strace_send(int sysno) {
 	}
 
 	// Your code here. (1/2)
+    if(straced == 0) {
+        return;
+    }
+    // debugf("send %d\n",sysno);
+    int straced_bak = straced;
+    straced = 0;
+    ipc_send(env->env_id, sysno, 0, 0 );
+    syscall_set_env_status(env->env_id, ENV_NOT_RUNNABLE );
+    straced = straced_bak;
 }
 
 void strace_recv() {
 	// Your code here. (2/2)
+    int sysno;
+    u_int child_env_id;
+    // int straced_bak = straced;
+    // straced = 0;
+
+    while (1) {
+        sysno = ipc_recv(&child_env_id, 0, 0);
+        debugf("%d", sysno);
+        strace_barrier(child_env_id);
+        recv_sysno(child_env_id, sysno);
+        syscall_set_env_status(child_env_id, ENV_RUNNABLE );
+        if(sysno == SYS_env_destroy){
+            break;
+        }
+    }
+    // straced = straced_bak;
 }
+

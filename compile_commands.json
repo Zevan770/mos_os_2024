@@ -10,9 +10,9 @@
       "bintoc",
       "bintoc.c"
     ],
-    "directory": "/home/git/lab4/22371150/tools",
-    "file": "/home/git/lab4/22371150/tools/bintoc.c",
-    "output": "/home/git/lab4/22371150/tools/bintoc"
+    "directory": "/home/git/lab4-2-exam/tools",
+    "file": "/home/git/lab4-2-exam/tools/bintoc.c",
+    "output": "/home/git/lab4-2-exam/tools/bintoc"
   },
   {
     "arguments": [
@@ -61,9 +61,9 @@
       "elfloader.o",
       "elfloader.c"
     ],
-    "directory": "/home/git/lab4/22371150/lib",
-    "file": "/home/git/lab4/22371150/lib/elfloader.c",
-    "output": "/home/git/lab4/22371150/lib/elfloader.o"
+    "directory": "/home/git/lab4-2-exam/lib",
+    "file": "/home/git/lab4-2-exam/lib/elfloader.c",
+    "output": "/home/git/lab4-2-exam/lib/elfloader.o"
   },
   {
     "arguments": [
@@ -112,9 +112,9 @@
       "print.o",
       "print.c"
     ],
-    "directory": "/home/git/lab4/22371150/lib",
-    "file": "/home/git/lab4/22371150/lib/print.c",
-    "output": "/home/git/lab4/22371150/lib/print.o"
+    "directory": "/home/git/lab4-2-exam/lib",
+    "file": "/home/git/lab4-2-exam/lib/print.c",
+    "output": "/home/git/lab4-2-exam/lib/print.o"
   },
   {
     "arguments": [
@@ -163,9 +163,9 @@
       "string.o",
       "string.c"
     ],
-    "directory": "/home/git/lab4/22371150/lib",
-    "file": "/home/git/lab4/22371150/lib/string.c",
-    "output": "/home/git/lab4/22371150/lib/string.o"
+    "directory": "/home/git/lab4-2-exam/lib",
+    "file": "/home/git/lab4-2-exam/lib/string.c",
+    "output": "/home/git/lab4-2-exam/lib/string.o"
   },
   {
     "arguments": [
@@ -212,8 +212,8 @@
       "-c",
       "start.S"
     ],
-    "directory": "/home/git/lab4/22371150/init",
-    "file": "/home/git/lab4/22371150/init/start.S"
+    "directory": "/home/git/lab4-2-exam/init",
+    "file": "/home/git/lab4-2-exam/init/start.S"
   },
   {
     "arguments": [
@@ -260,8 +260,8 @@
       "-c",
       "init.c"
     ],
-    "directory": "/home/git/lab4/22371150/init",
-    "file": "/home/git/lab4/22371150/init/init.c"
+    "directory": "/home/git/lab4-2-exam/init",
+    "file": "/home/git/lab4-2-exam/init/init.c"
   },
   {
     "arguments": [
@@ -310,9 +310,9 @@
       "machine.o",
       "machine.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/machine.c",
-    "output": "/home/git/lab4/22371150/kern/machine.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/machine.c",
+    "output": "/home/git/lab4-2-exam/kern/machine.o"
   },
   {
     "arguments": [
@@ -361,9 +361,9 @@
       "printk.o",
       "printk.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/printk.c",
-    "output": "/home/git/lab4/22371150/kern/printk.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/printk.c",
+    "output": "/home/git/lab4-2-exam/kern/printk.o"
   },
   {
     "arguments": [
@@ -412,9 +412,9 @@
       "panic.o",
       "panic.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/panic.c",
-    "output": "/home/git/lab4/22371150/kern/panic.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/panic.c",
+    "output": "/home/git/lab4-2-exam/kern/panic.o"
   },
   {
     "arguments": [
@@ -463,9 +463,9 @@
       "pmap.o",
       "pmap.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/pmap.c",
-    "output": "/home/git/lab4/22371150/kern/pmap.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/pmap.c",
+    "output": "/home/git/lab4-2-exam/kern/pmap.o"
   },
   {
     "arguments": [
@@ -514,9 +514,9 @@
       "tlb_asm.o",
       "tlb_asm.S"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/tlb_asm.S",
-    "output": "/home/git/lab4/22371150/kern/tlb_asm.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/tlb_asm.S",
+    "output": "/home/git/lab4-2-exam/kern/tlb_asm.o"
   },
   {
     "arguments": [
@@ -565,9 +565,9 @@
       "tlbex.o",
       "tlbex.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/tlbex.c",
-    "output": "/home/git/lab4/22371150/kern/tlbex.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/tlbex.c",
+    "output": "/home/git/lab4-2-exam/kern/tlbex.o"
   },
   {
     "arguments": [
@@ -616,9 +616,9 @@
       "env.o",
       "env.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/env.c",
-    "output": "/home/git/lab4/22371150/kern/env.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/env.c",
+    "output": "/home/git/lab4-2-exam/kern/env.o"
   },
   {
     "arguments": [
@@ -667,9 +667,9 @@
       "env_asm.o",
       "env_asm.S"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/env_asm.S",
-    "output": "/home/git/lab4/22371150/kern/env_asm.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/env_asm.S",
+    "output": "/home/git/lab4-2-exam/kern/env_asm.o"
   },
   {
     "arguments": [
@@ -718,9 +718,9 @@
       "sched.o",
       "sched.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/sched.c",
-    "output": "/home/git/lab4/22371150/kern/sched.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/sched.c",
+    "output": "/home/git/lab4-2-exam/kern/sched.o"
   },
   {
     "arguments": [
@@ -769,9 +769,9 @@
       "entry.o",
       "entry.S"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/entry.S",
-    "output": "/home/git/lab4/22371150/kern/entry.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/entry.S",
+    "output": "/home/git/lab4-2-exam/kern/entry.o"
   },
   {
     "arguments": [
@@ -820,9 +820,9 @@
       "genex.o",
       "genex.S"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/genex.S",
-    "output": "/home/git/lab4/22371150/kern/genex.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/genex.S",
+    "output": "/home/git/lab4-2-exam/kern/genex.o"
   },
   {
     "arguments": [
@@ -871,9 +871,9 @@
       "traps.o",
       "traps.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/traps.c",
-    "output": "/home/git/lab4/22371150/kern/traps.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/traps.c",
+    "output": "/home/git/lab4-2-exam/kern/traps.o"
   },
   {
     "arguments": [
@@ -922,9 +922,9 @@
       "syscall_all.o",
       "syscall_all.c"
     ],
-    "directory": "/home/git/lab4/22371150/kern",
-    "file": "/home/git/lab4/22371150/kern/syscall_all.c",
-    "output": "/home/git/lab4/22371150/kern/syscall_all.o"
+    "directory": "/home/git/lab4-2-exam/kern",
+    "file": "/home/git/lab4-2-exam/kern/syscall_all.c",
+    "output": "/home/git/lab4-2-exam/kern/syscall_all.o"
   },
   {
     "arguments": [
@@ -973,9 +973,9 @@
       "loop.o",
       "loop.S"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/loop.S",
-    "output": "/home/git/lab4/22371150/user/bare/loop.o"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/loop.S",
+    "output": "/home/git/lab4-2-exam/user/bare/loop.o"
   },
   {
     "arguments": [
@@ -1023,9 +1023,9 @@
       "loop.x",
       "loop.b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/loop.b.c",
-    "output": "/home/git/lab4/22371150/user/bare/loop.x"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/loop.b.c",
+    "output": "/home/git/lab4-2-exam/user/bare/loop.x"
   },
   {
     "arguments": [
@@ -1074,9 +1074,9 @@
       "overflow.o",
       "overflow.S"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/overflow.S",
-    "output": "/home/git/lab4/22371150/user/bare/overflow.o"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/overflow.S",
+    "output": "/home/git/lab4-2-exam/user/bare/overflow.o"
   },
   {
     "arguments": [
@@ -1124,9 +1124,9 @@
       "overflow.x",
       "overflow.b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/overflow.b.c",
-    "output": "/home/git/lab4/22371150/user/bare/overflow.x"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/overflow.b.c",
+    "output": "/home/git/lab4-2-exam/user/bare/overflow.x"
   },
   {
     "arguments": [
@@ -1175,9 +1175,9 @@
       "put_a.o",
       "put_a.c"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/put_a.c",
-    "output": "/home/git/lab4/22371150/user/bare/put_a.o"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/put_a.c",
+    "output": "/home/git/lab4-2-exam/user/bare/put_a.o"
   },
   {
     "arguments": [
@@ -1225,9 +1225,9 @@
       "put_a.x",
       "put_a.b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/put_a.b.c",
-    "output": "/home/git/lab4/22371150/user/bare/put_a.x"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/put_a.b.c",
+    "output": "/home/git/lab4-2-exam/user/bare/put_a.x"
   },
   {
     "arguments": [
@@ -1276,9 +1276,9 @@
       "put_b.o",
       "put_b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/put_b.c",
-    "output": "/home/git/lab4/22371150/user/bare/put_b.o"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/put_b.c",
+    "output": "/home/git/lab4-2-exam/user/bare/put_b.o"
   },
   {
     "arguments": [
@@ -1326,9 +1326,9 @@
       "put_b.x",
       "put_b.b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user/bare",
-    "file": "/home/git/lab4/22371150/user/bare/put_b.b.c",
-    "output": "/home/git/lab4/22371150/user/bare/put_b.x"
+    "directory": "/home/git/lab4-2-exam/user/bare",
+    "file": "/home/git/lab4-2-exam/user/bare/put_b.b.c",
+    "output": "/home/git/lab4-2-exam/user/bare/put_b.x"
   },
   {
     "arguments": [
@@ -1378,9 +1378,9 @@
       "lib/entry.o",
       "lib/entry.S"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/lib/entry.S",
-    "output": "/home/git/lab4/22371150/user/lib/entry.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/entry.S",
+    "output": "/home/git/lab4-2-exam/user/lib/entry.o"
   },
   {
     "arguments": [
@@ -1430,9 +1430,9 @@
       "lib/syscall_wrap.o",
       "lib/syscall_wrap.S"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/lib/syscall_wrap.S",
-    "output": "/home/git/lab4/22371150/user/lib/syscall_wrap.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/syscall_wrap.S",
+    "output": "/home/git/lab4-2-exam/user/lib/syscall_wrap.o"
   },
   {
     "arguments": [
@@ -1482,9 +1482,9 @@
       "lib/debugf.o",
       "lib/debugf.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/lib/debugf.c",
-    "output": "/home/git/lab4/22371150/user/lib/debugf.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/debugf.c",
+    "output": "/home/git/lab4-2-exam/user/lib/debugf.o"
   },
   {
     "arguments": [
@@ -1534,9 +1534,9 @@
       "lib/libos.o",
       "lib/libos.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/lib/libos.c",
-    "output": "/home/git/lab4/22371150/user/lib/libos.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/libos.c",
+    "output": "/home/git/lab4-2-exam/user/lib/libos.o"
   },
   {
     "arguments": [
@@ -1586,9 +1586,9 @@
       "lib/fork.o",
       "lib/fork.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/lib/fork.c",
-    "output": "/home/git/lab4/22371150/user/lib/fork.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/fork.c",
+    "output": "/home/git/lab4-2-exam/user/lib/fork.o"
   },
   {
     "arguments": [
@@ -1638,9 +1638,9 @@
       "lib/syscall_lib.o",
       "lib/syscall_lib.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/lib/syscall_lib.c",
-    "output": "/home/git/lab4/22371150/user/lib/syscall_lib.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/syscall_lib.c",
+    "output": "/home/git/lab4-2-exam/user/lib/syscall_lib.o"
   },
   {
     "arguments": [
@@ -1690,9 +1690,61 @@
       "lib/ipc.o",
       "lib/ipc.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/lib/ipc.c",
-    "output": "/home/git/lab4/22371150/user/lib/ipc.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/ipc.c",
+    "output": "/home/git/lab4-2-exam/user/lib/ipc.o"
+  },
+  {
+    "arguments": [
+      "/usr/bin/mips-linux-gnu-gcc",
+      "--std=gnu99",
+      "-EL",
+      "-G",
+      "0",
+      "-mno-abicalls",
+      "-fno-pic",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-builtin",
+      "-Wa,-xgot",
+      "-Wall",
+      "-mxgot",
+      "-mno-fix-r4000",
+      "-march=4kc",
+      "-DLAB=4",
+      "-O0",
+      "-g",
+      "-ggdb",
+      "-DMOS_DEBUG",
+      "--std=gnu99",
+      "-EL",
+      "-G",
+      "0",
+      "-mno-abicalls",
+      "-fno-pic",
+      "-ffreestanding",
+      "-fno-stack-protector",
+      "-fno-builtin",
+      "-Wa,-xgot",
+      "-Wall",
+      "-mxgot",
+      "-mno-fix-r4000",
+      "-march=4kc",
+      "-DLAB=4",
+      "-O0",
+      "-g",
+      "-ggdb",
+      "-DMOS_DEBUG",
+      "-I../include",
+      "-Iinclude",
+      "-c",
+      "-o",
+      "lib/strace.o",
+      "lib/strace.c"
+    ],
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/lib/strace.c",
+    "output": "/home/git/lab4-2-exam/user/lib/strace.o"
   },
   {
     "arguments": [
@@ -1742,9 +1794,9 @@
       "tltest.o",
       "tltest.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/tltest.c",
-    "output": "/home/git/lab4/22371150/user/tltest.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/tltest.c",
+    "output": "/home/git/lab4-2-exam/user/tltest.o"
   },
   {
     "arguments": [
@@ -1792,9 +1844,9 @@
       "tltest.x",
       "tltest.b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/tltest.b.c",
-    "output": "/home/git/lab4/22371150/user/tltest.x"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/tltest.b.c",
+    "output": "/home/git/lab4-2-exam/user/tltest.x"
   },
   {
     "arguments": [
@@ -1844,9 +1896,9 @@
       "fktest.o",
       "fktest.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/fktest.c",
-    "output": "/home/git/lab4/22371150/user/fktest.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/fktest.c",
+    "output": "/home/git/lab4-2-exam/user/fktest.o"
   },
   {
     "arguments": [
@@ -1894,9 +1946,9 @@
       "fktest.x",
       "fktest.b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/fktest.b.c",
-    "output": "/home/git/lab4/22371150/user/fktest.x"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/fktest.b.c",
+    "output": "/home/git/lab4-2-exam/user/fktest.x"
   },
   {
     "arguments": [
@@ -1946,9 +1998,9 @@
       "pingpong.o",
       "pingpong.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/pingpong.c",
-    "output": "/home/git/lab4/22371150/user/pingpong.o"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/pingpong.c",
+    "output": "/home/git/lab4-2-exam/user/pingpong.o"
   },
   {
     "arguments": [
@@ -1996,8 +2048,8 @@
       "pingpong.x",
       "pingpong.b.c"
     ],
-    "directory": "/home/git/lab4/22371150/user",
-    "file": "/home/git/lab4/22371150/user/pingpong.b.c",
-    "output": "/home/git/lab4/22371150/user/pingpong.x"
+    "directory": "/home/git/lab4-2-exam/user",
+    "file": "/home/git/lab4-2-exam/user/pingpong.b.c",
+    "output": "/home/git/lab4-2-exam/user/pingpong.x"
   }
 ]
