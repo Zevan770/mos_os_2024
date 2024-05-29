@@ -9,24 +9,6 @@ uint32_t *bitmap;
 void file_flush(struct File *);
 int block_is_free(u_int);
 
-int copy_file_content(struct File *src, struct File *dst) {
-   void *src_blk, *dst_blk;
-   int r;
-   int nblock;
-   // Calculate the total number of blocks in the source file.
-   nblock = ROUND(src->f_size, BLOCK_SIZE) / BLOCK_SIZE;
-   for (u_int i = 0; i < nblock; i++) {
-      // Lab 5-2-Exam: Your code here. (3/6)
-       try(file_get_block(src, i, &src_blk));
-       try(file_get_block(dst, i, &dst_blk));
-       strcpy(dst_blk, src_blk);
-       try(file_dirty(dst, i * BLOCK_SIZE));
-   }
-   // Flush the changes to the destination file
-   file_flush(dst);
-   return 0;
-}
-
 // Overview:
 //  Return the virtual address of this disk block in cache.
 // Hint: Use 'DISKMAP' and 'BLOCK_SIZE' to calculate the address.
@@ -833,6 +815,25 @@ int file_remove(char *path) {
 	return 0;
 }
 
+
+int copy_file_content(struct File *src, struct File *dst) {
+   void *src_blk, *dst_blk;
+   int r;
+   int nblock;
+   // Calculate the total number of blocks in the source file.
+   nblock = ROUND(src->f_size, BLOCK_SIZE) / BLOCK_SIZE;
+   for (u_int i = 0; i < nblock; i++) {
+      // Lab 5-2-Exam: Your code here. (3/6)
+       try(file_get_block(src, i, &src_blk));
+       try(file_get_block(dst, i, &dst_blk));
+       strcpy(dst_blk, src_blk);
+       try(file_dirty(dst, i * BLOCK_SIZE));
+   }
+   // Flush the changes to the destination file
+   file_flush(dst);
+   return 0;
+}
+
 int copy_directory_contents(struct File *src, struct File *dst) {
    struct File *dir_content;
    void *blk;
@@ -864,7 +865,7 @@ int copy_directory_contents(struct File *src, struct File *dst) {
             } else {
                 copy_file_content(&dir_content[j], dst_file);
             }
-            try(file_dirty(dst_file, 0));
+            try(file_dirty(dst_file, i * BLOCK_SIZE));
         }
     }
     file_flush(dst);
