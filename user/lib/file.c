@@ -20,6 +20,14 @@ struct Dev devfile = {
     .dev_stat = file_stat,
 };
 
+int copy(const char *src_path,const char *dst_path){
+   // Lab 5-2-Exam: Your code here. (2/6)
+    int r;
+
+    try(fsipc_copy(src_path, dst_path));
+    return 0;
+}
+
 // Overview:
 //  Open a file (or directory).
 //
