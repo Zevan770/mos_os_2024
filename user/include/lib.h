@@ -92,6 +92,8 @@ int fprintf(int fd, const char *fmt, ...);
 int printf(const char *fmt, ...);
 
 // fsipc.c
+int fsipc_chmod(const char *, u_int, int);
+int chmod(const char *path, u_int mode, int type);
 int fsipc_open(const char *, u_int, struct Fd *);
 int fsipc_map(u_int, u_int, void *);
 int fsipc_set_size(u_int, u_int);

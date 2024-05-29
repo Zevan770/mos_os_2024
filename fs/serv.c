@@ -126,6 +126,26 @@ int open_lookup(u_int envid, u_int fileid, struct Open **po) {
  * `ipc_send`.
  */
 
+int serve_chmod(u_int envid, struct Fsreq_chmod *rq) {
+    int r;
+    struct File *f;
+    r = file_open(rq->req_path, &f);
+    if (r < 0) {
+		ipc_send(envid, r, 0, 0);
+		return;
+    }
+    if (rq->req_type == 0) {
+        f->f_mode = rq->req_mode;
+    } else if (rq->req_type == 1) {
+        f->f_mode |= rq->req_mode;
+    } else if (rq->req_type == 2) {
+        f->f_mode &= rq->req_mode;
+    }
+    file_close(f);
+    ipc_send(envid, 0, 0, 0);
+    return 0;
+    
+}
 /*
  * Overview:
  * Serve to open a file specified by the path in `rq`.
@@ -167,6 +187,8 @@ void serve_open(u_int envid, struct Fsreq_open *rq) {
 	// Save the file pointer.
 	o->o_file = f;
 
+    if (f->f_mode) {
+    }
 	// If mode include O_TRUNC, set the file size to 0
 	if (rq->req_omode & O_TRUNC) {
 		if ((r = file_set_size(f, 0)) < 0) {
@@ -344,7 +366,7 @@ void serve_sync(u_int envid) {
 void *serve_table[MAX_FSREQNO] = {
     [FSREQ_OPEN] = serve_open,	 [FSREQ_MAP] = serve_map,     [FSREQ_SET_SIZE] = serve_set_size,
     [FSREQ_CLOSE] = serve_close, [FSREQ_DIRTY] = serve_dirty, [FSREQ_REMOVE] = serve_remove,
-    [FSREQ_SYNC] = serve_sync,
+    [FSREQ_SYNC] = serve_sync, [FSREQ_CHMOD] = serve_chmod,
 };
 
 /*
